@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGS Games - Plataforma de Juegos Medieval Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<body class="antialiased relative">
+
+    <div id="torch" class="torch-light hidden md:block"></div>
+
+    <header class="sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between px-4">
+            <a href="#hero" class="scroll-link">
+                <h1 class="text-4xl md:text-5xl font-medieval text-amber-400 animated-banner-text">EGS Games</h1>
+            </a>
+            <nav class="mt-4 md:mt-0 flex items-center space-x-1 md:space-x-2">
+                <a href="#hero" class="scroll-link active text-base md:text-lg">Inicio</a>
+                <a href="#categories-section" class="scroll-link text-base md:text-lg">Categorías</a>
+                <a href="#games-section" class="scroll-link text-base md:text-lg">Juegos</a>
+                <a href="#library-section" class="scroll-link text-base md:text-lg" id="nav-library-link" style="display: none;">Mi Biblioteca</a>
+                <a href="#community-section" class="scroll-link text-base md:text-lg">Comunidad</a>
+                
+                <div id="user-auth-section">
+                    <button id="login-nav-button" class="nav-button text-base md:text-lg"><i class="fas fa-sign-in-alt mr-1"></i> Iniciar Sesión</button>
+                </div>
+                <div id="user-dropdown-container" class="user-dropdown" style="display: none;">
+                    <button id="user-nav-button" class="nav-button text-base md:text-lg">
+                        <i class="fas fa-user-shield mr-1"></i> <span id="username-display">Usuario</span> <i class="fas fa-caret-down ml-1"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#profile-section" class="scroll-link"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="#library-section" class="scroll-link"><i class="fas fa-layer-group"></i> Mi Biblioteca</a>
+                        <a href="#settings-section" class="scroll-link"><i class="fas fa-cogs"></i> Ajustes</a>
+                        <button id="logout-button"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-bg min-h-screen flex flex-col items-center justify-center p-8 text-center relative">
+        <div class="absolute inset-0 bg-black/65"></div> 
+        <div class="relative z-10 scroll-reveal">
+            <h2 class="text-4xl sm:text-5xl md:text-7xl font-medieval mb-6 text-white" style="text-shadow: 2px 2px 5px #000;">Forja tu Leyenda. Domina Nuevos Reinos.</h2>
+            <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto text-gray-200 leading-relaxed" style="text-shadow: 1px 1px 3px #000;">
+                Bienvenido a EGS Games, el portal definitivo para aventuras medievales épicas. Descubre, descarga y conquista mundos llenos de misterio, magia y acero.
+            </p>
+            <a href="#games-section" class="btn-primary text-xl px-10 py-5 scroll-link"><i class="fas fa-dungeon"></i> Explorar Juegos</a>
+        </div>
+    </section>
+
+    <section id="categories-section" class="py-20 md:py-28 section-bg-secondary">
+        <div class="container mx-auto px-4 text-center section-content-wrapper">
+            <h2 class="text-4xl md:text-5xl section-title scroll-reveal">Explora por Categorías</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mt-12">
+                <div class="card-bg rounded-lg overflow-hidden scroll-reveal category-card">
+                    <img src="https://placehold.co/600x350/546E7A/B0BEC5?text=Rol+(RPG)" alt="[Imagen de Juegos de Rol]" class="w-full h-52 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x350/546E7A/B0BEC5?text=Error';">
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-2xl font-medieval mb-3 text-amber-400">Rol (RPG)</h3>
+                        <p class="text-gray-400 mb-5 text-sm md:text-base">Forja tu héroe, toma decisiones cruciales y vive una aventura personalizada.</p>
+                        <a href="#games-section" class="btn-primary btn-sm scroll-link text-sm"><i class="fas fa-scroll"></i> Ver Juegos RPG</a>
+                    </div>
+                </div>
+                <div class="card-bg rounded-lg overflow-hidden scroll-reveal category-card" style="transition-delay: 0.1s;">
+                    <img src="https://placehold.co/600x350/607D8B/B0BEC5?text=Estrategia" alt="[Imagen de Juegos de Estrategia]" class="w-full h-52 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x350/607D8B/B0BEC5?text=Error';">
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-2xl font-medieval mb-3 text-amber-400">Estrategia</h3>
+                        <p class="text-gray-400 mb-5 text-sm md:text-base">Comanda ejércitos, gestiona recursos y conquista reinos con tu intelecto.</p>
+                        <a href="#games-section" class="btn-primary btn-sm scroll-link text-sm"><i class="fas fa-chess-rook"></i> Ver Juegos de Estrategia</a>
+                    </div>
+                </div>
+                <div class="card-bg rounded-lg overflow-hidden scroll-reveal category-card" style="transition-delay: 0.2s;">
+                    <img src="https://placehold.co/600x350/455A64/B0BEC5?text=Aventura" alt="[Imagen de Juegos de Aventura]" class="w-full h-52 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x350/455A64/B0BEC5?text=Error';">
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-2xl font-medieval mb-3 text-amber-400">Aventura Gráfica</h3>
+                        <p class="text-gray-400 mb-5 text-sm md:text-base">Resuelve misterios, explora entornos únicos y desvela tramas intrigantes.</p>
+                        <a href="#games-section" class="btn-primary btn-sm scroll-link text-sm"><i class="fas fa-feather-alt"></i> Ver Aventuras</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="games-section" class="py-20 md:py-28 section-bg-primary">
+        <div class="container mx-auto px-4 section-content-wrapper">
+            <h2 class="text-4xl md:text-5xl section-title text-center scroll-reveal">Nuestras Aventuras Épicas</h2>
+            <div class="grid md:grid-cols-2 gap-10 md:gap-16 mt-12">
+                 <div class="card-bg rounded-lg p-6 md:p-8 scroll-reveal">
+                    <img src="https://placehold.co/600x400/78909C/CFD8DC?text=Realms+of+Valor" alt="[Imagen de Realms of Valor]" class="w-full h-72 object-cover rounded-md mb-6 border border-[var(--color-primary-amber-dark)]" onerror="this.onerror=null;this.src='https://placehold.co/600x400/78909C/CFD8DC?text=Error';">
+                    <h3 class="text-3xl md:text-4xl font-medieval mb-4 text-amber-400">Realms of Valor</h3>
+                    <p class="mb-6 text-gray-300 leading-relaxed text-base">
+                        Adéntrate en un vasto mundo abierto donde el honor y la espada deciden tu destino. Recluta héroes, construye tu fortaleza y lidera ejércitos en batallas masivas contra antiguos males.
+                    </p>
+                    <button class="btn-primary w-full download-button" data-game-name="Realms of Valor" data-game-id="rov001"><i class="fas fa-download"></i> Descargar Realms of Valor</button>
+                </div>
+                <div class="card-bg rounded-lg p-6 md:p-8 scroll-reveal" style="transition-delay: 0.15s;">
+                    <img src="https://placehold.co/600x400/546E7A/CFD8DC?text=New+Adventure" alt="[Imagen de New Adventure]" class="w-full h-72 object-cover rounded-md mb-6 border border-[var(--color-primary-amber-dark)]" onerror="this.onerror=null;this.src='https://placehold.co/600x400/546E7A/CFD8DC?text=Error';">
+                    <h3 class="text-3xl md:text-4xl font-medieval mb-4 text-amber-400">New Adventure</h3>
+                    <p class="mb-6 text-gray-300 leading-relaxed text-base">
+                        Embárcate en una "Nueva Aventura" llena de acertijos ancestrales, magia olvidada y criaturas fantásticas. Explora ruinas misteriosas y desvela secretos arcanos.
+                    </p>
+                    <button class="btn-primary w-full download-button" data-game-name="New Adventure" data-game-id="na002"><i class="fas fa-download"></i> Descargar New Adventure</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="library-section" class="py-20 md:py-28 section-bg-secondary">
+        <div class="container mx-auto px-4 section-content-wrapper text-center">
+            <h2 class="text-4xl md:text-5xl section-title scroll-reveal">Mi Biblioteca de Juegos</h2>
+            <div id="library-grid-content" class="library-grid mt-12 scroll-reveal">
+                <p id="empty-library-message" class="text-gray-400 text-lg col-span-full">Tu biblioteca está vacía. ¡<a href="#games-section" class="text-[var(--color-primary-amber)] hover:underline scroll-link">Explora nuestros juegos</a> y comienza tu colección!</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="profile-section" class="py-20 md:py-28 section-bg-primary">
+        <div class="container mx-auto px-4 section-content-wrapper text-center">
+            <h2 class="text-4xl md:text-5xl section-title scroll-reveal">Mi Perfil</h2>
+            <div class="card-bg max-w-2xl mx-auto p-8 md:p-12 scroll-reveal">
+                <i class="fas fa-user-shield text-6xl text-[var(--color-primary-amber)] mb-6"></i>
+                <h3 id="profile-username" class="text-3xl font-medieval text-amber-300 mb-4">NombreDeUsuario</h3>
+                <p class="text-gray-300 mb-2">Miembro desde: <span id="profile-join-date">24 de Mayo, 2025</span></p>
+                <p class="text-gray-300 mb-6">Juegos en la biblioteca: <span id="profile-game-count">0</span></p>
+                <button class="btn-secondary"><i class="fas fa-edit"></i> Editar Perfil (Próximamente)</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="community-section" class="py-20 md:py-28 section-bg-secondary text-center">
+        <div class="container mx-auto px-4 scroll-reveal section-content-wrapper">
+            <h2 class="text-4xl md:text-5xl section-title">Únete a Nuestra Comunidad</h2>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto my-10 leading-relaxed">
+                Conéctate con otros aventureros, comparte tus hazañas y mantente al día de las últimas noticias y eventos de EGS Games. ¡Tu leyenda te espera en nuestra creciente comunidad!
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#" class="btn-primary text-lg px-8 py-4"><i class="fab fa-discord"></i> Unirse al Discord</a>
+                <a href="#" class="btn-secondary text-lg px-8 py-4"><i class="fas fa-comments"></i> Visitar Foros (Próximamente)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="settings-section" class="py-20 md:py-28 section-bg-primary">
+        <div class="container mx-auto px-4 section-content-wrapper text-center">
+            <h2 class="text-4xl md:text-5xl section-title scroll-reveal">Configuración</h2>
+            <div class="settings-card max-w-2xl mx-auto scroll-reveal">
+                <h3>Preferencias de Usuario</h3>
+                <p>Ajusta tus preferencias y configuraciones de cuenta.</p>
+                <div class="settings-options mt-6">
+                    <button id="change-theme-button" class="btn-primary w-full mb-4"><i class="fas fa-palette"></i> Cambiar Tema</button>
+                    <button id="change-password-button" class="btn-primary w-full mb-4"><i class="fas fa-key"></i> Cambiar Contraseña</button>
+                    <button id="notifications-toggle-button" class="btn-primary w-full mb-4"><i class="fas fa-bell"></i> Activar/Desactivar Notificaciones</button>
+                    <button id="delete-account-button" class="btn-secondary w-full"><i class="fas fa-user-slash"></i> Eliminar Cuenta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center">
+        <p class="font-medieval text-amber-400 text-lg">&copy; <span id="currentYear"></span> EGS Games - Todos los Derechos Reservados.</p>
+        <p class="text-sm text-gray-400 mt-3">Forjando Leyendas, Un Juego a la Vez.</p>
+        <div class="mt-6 space-x-6">
+            <a href="#" class="text-gray-400 hover:text-amber-300 transition-colors text-xl"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-amber-300 transition-colors text-xl"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="text-gray-400 hover:text-amber-300 transition-colors text-xl"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </footer>
+
+    <div id="login-modal-overlay" class="modal-overlay">
+        <div class="modal-content relative">
+            <button id="login-modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal de inicio de sesión">&times;</button>
+            <h3>Iniciar Sesión</h3>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Correo Electrónico o Email</label>
+                    <input type="text" id="username" name="username" class="form-input" required placeholder="Ej: ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-input" required placeholder="••••••••••">
+                </div>
+                <button type="submit" class="btn-primary w-full mt-2 text-lg"><i class="fas fa-scroll-old"></i> Entrar al Reino</button>
+                <button type="button" id="register-button" class="btn-secondary w-full mt-4 text-lg"><i class="fas fa-user-plus"></i> Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal-overlay" class="modal-overlay">
+        <div class="modal-content relative">
+            <button id="register-modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal de registro">&times;</button>
+            <h3>Registrarse</h3>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username" class="form-label">Nombre de Usuario</label>
+                    <input type="text" id="register-username" name="register-username" class="form-input" required placeholder="Ej: NuevoAventurero">
+                </div>
+                <div class="form-group">
+                    <label for="register-email" class="form-label">Correo Electrónico</label>
+                    <input type="email" id="register-email" name="register-email" class="form-input" required placeholder="Ej: ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password" class="form-label">Contraseña</label>
+                    <input type="password" id="register-password" name="register-password" class="form-input" required placeholder="••••••••••">
+                </div>
+                <button type="submit" class="btn-primary w-full mt-2 text-lg"><i class="fas fa-user-check"></i> Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification-modal-overlay" class="modal-overlay">
+        <div class="modal-content relative">
+             <button id="notification-modal-close-btn" class="modal-close-btn" aria-label="Cerrar notificación">&times;</button>
+            <h3 id="notification-title" class="text-amber-400">Atención, Valiente Aventurero</h3>
+            <p id="notification-message" class="my-6 text-lg"></p>
+            <button id="notification-ok-btn" class="btn-primary text-lg">Entendido</button>
+        </div>
+    </div>
+
+    <script src="script.js" type="module" defer></script> 
+</body>
+</html>
